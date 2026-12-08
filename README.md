@@ -4,7 +4,7 @@
 - **Ad Soyad:HAMZA NISSAOUI
 - **Ders / Grup:2. Öğretim A
 
-- **GitHub Deposu:(https://github.com/hamza1missaoui/VetKlinik)
+- **GitHub Deposu:(https://github.com/hamza1missaoui/VetKlinikProje.git)
 
 ## 1. Proje Tanıtımı
 
