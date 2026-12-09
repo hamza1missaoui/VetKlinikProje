@@ -1,7 +1,12 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.EntityFrameworkCore;
+using VetKlinik.Veri;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<VetKlinikDbContext>(secenekler =>
+    secenekler.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddControllersWithViews();
 
@@ -14,6 +19,12 @@ builder.Services.Configure<RequestLocalizationOptions>(secenekler =>
 });
 
 var app = builder.Build();
+
+// Migration olusturulurken (design-time) tohumlama calismasin
+if (!EF.IsDesignTime)
+{
+    await VeriTohumlayici.BaslangicVerileriniEkleAsync(app.Services);
+}
 
 if (!app.Environment.IsDevelopment())
 {
