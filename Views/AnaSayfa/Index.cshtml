@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Ana Sayfa";
     var klinik = ViewBag.Klinik as KlinikBilgisi;
+    var hekimler = ViewBag.Hekimler as List<Hekim> ?? new List<Hekim>();
     var simdi = TimeOnly.FromDateTime(DateTime.Now);
     var acikMi = klinik != null && simdi >= klinik.MesaiBaslangic && simdi < klinik.MesaiBitis;
 }
@@ -24,27 +25,58 @@
     </div>
 }
 
-<div class="card shadow-sm">
-    <div class="card-header bg-white fw-semibold">Hizmetlerimiz</div>
-    <div class="table-responsive">
-        <table class="table table-hover mb-0">
-            <thead>
-                <tr>
-                    <th>İşlem</th>
-                    <th>Süre</th>
-                    <th class="text-end">Ücret</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var islem in Model)
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">Hizmetlerimiz</div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>İşlem</th>
+                            <th>Süre</th>
+                            <th class="text-end">Ücret</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var islem in Model)
+                        {
+                            <tr>
+                                <td>@islem.Baslik</td>
+                                <td>@islem.SureDk dk</td>
+                                <td class="text-end">@islem.Fiyat.ToString("N2") TL</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">Veteriner Hekimlerimiz</div>
+            <div class="card-body d-flex flex-column gap-3">
+                @foreach (var hekim in hekimler)
                 {
-                    <tr>
-                        <td>@islem.Baslik</td>
-                        <td>@islem.SureDk dk</td>
-                        <td class="text-end">@islem.Fiyat.ToString("N2") TL</td>
-                    </tr>
+                    var islemAdlari = hekim.IslemBaglantilari
+                        .Where(x => x.IslemTuru != null)
+                        .Select(x => x.IslemTuru!.Baslik)
+                        .OrderBy(x => x)
+                        .ToList();
+
+                    <div class="border rounded p-3 bg-light-subtle">
+                        <div class="fw-semibold">Dr. @hekim.Ad @hekim.Soyad</div>
+                        <div class="text-muted small mb-2">@hekim.UzmanlikAlani</div>
+                        @if (islemAdlari.Any())
+                        {
+                            <div class="small">
+                                <span class="fw-medium">Hizmetler:</span> @string.Join(", ", islemAdlari)
+                            </div>
+                        }
+                    </div>
                 }
-            </tbody>
-        </table>
+            </div>
+        </div>
     </div>
 </div>

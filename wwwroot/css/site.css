@@ -5,3 +5,29 @@ body {
 .bg-vet {
     background-color: #0f766e;
 }
+
+.text-vet {
+    color: #0f766e;
+}
+
+.btn-vet {
+    background-color: #0f766e;
+    border-color: #0f766e;
+    color: #ffffff;
+}
+
+.btn-vet:hover,
+.btn-vet:focus {
+    background-color: #0d5f59;
+    border-color: #0d5f59;
+    color: #ffffff;
+}
+
+.card {
+    border-radius: 0.6rem;
+}
+
+.list-group-item.active {
+    background-color: #0f766e;
+    border-color: #0f766e;
+}

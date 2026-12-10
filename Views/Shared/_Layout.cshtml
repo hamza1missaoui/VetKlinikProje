@@ -8,13 +8,55 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-vet">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-vet shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-semibold" asp-controller="AnaSayfa" asp-action="Index">VetKlinik</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="anaMenu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="AnaSayfa" asp-action="Index">Ana Sayfa</a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item">
+                            <span class="navbar-text text-white-50 small">@User.Identity.Name</span>
+                        </li>
+                        <li class="nav-item">
+                            <form asp-controller="Oturum" asp-action="CikisYap" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-outline-light btn-sm">Çıkış Yap</button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Oturum" asp-action="GirisYap">Giriş Yap</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-light btn-sm text-vet fw-medium" asp-controller="Oturum" asp-action="UyeOl">Üye Ol</a>
+                        </li>
+                    }
+                </ul>
+            </div>
         </div>
     </nav>
 
     <main class="container py-4">
+        @if (TempData["Bildirim"] is string bildirim)
+        {
+            var tipi = TempData["BildirimTipi"] as string ?? "info";
+            <div class="alert alert-@tipi alert-dismissible fade show" role="alert">
+                @bildirim
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+            </div>
+        }
+
         @RenderBody()
     </main>
 

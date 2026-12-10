@@ -1,12 +1,55 @@
 using System.Globalization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using VetKlinik.Models.Varliklar;
 using VetKlinik.Veri;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<VetKlinikDbContext>(secenekler =>
     secenekler.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Gereksinim 2: Identity rol tabanli kimlik dogrulama ve cerez yapilandirmasi
+builder.Services.AddIdentity<UyeKullanici, IdentityRole>(secenekler =>
+{
+    secenekler.Password.RequiredLength = 3;
+    secenekler.Password.RequireDigit = false;
+    secenekler.Password.RequireUppercase = false;
+    secenekler.Password.RequireLowercase = false;
+    secenekler.Password.RequireNonAlphanumeric = false;
+})
+.AddEntityFrameworkStores<VetKlinikDbContext>()
+.AddDefaultTokenProviders();
+
+builder.Services.ConfigureApplicationCookie(secenekler =>
+{
+    secenekler.LoginPath = "/Oturum/GirisYap";
+    secenekler.AccessDeniedPath = "/Oturum/Yetkisiz";
+
+    // API isteklerinde giris sayfasina yonlendirmek yerine 401/403 don
+    secenekler.Events.OnRedirectToLogin = baglam =>
+    {
+        if (baglam.Request.Path.StartsWithSegments("/api"))
+        {
+            baglam.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return Task.CompletedTask;
+        }
+        baglam.Response.Redirect(baglam.RedirectUri);
+        return Task.CompletedTask;
+    };
+
+    secenekler.Events.OnRedirectToAccessDenied = baglam =>
+    {
+        if (baglam.Request.Path.StartsWithSegments("/api"))
+        {
+            baglam.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return Task.CompletedTask;
+        }
+        baglam.Response.Redirect(baglam.RedirectUri);
+        return Task.CompletedTask;
+    };
+});
 
 builder.Services.AddControllersWithViews();
 
