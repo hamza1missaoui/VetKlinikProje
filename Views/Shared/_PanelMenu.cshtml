@@ -1,0 +1,17 @@
+@{
+    var aktifController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+}
+
+<div class="list-group shadow-sm">
+    @if (User.IsInRole("Uye"))
+    {
+        <a asp-controller="Hasta" asp-action="Index"
+           class="list-group-item list-group-item-action @(aktifController == "Hasta" || aktifController == "Asi" ? "active" : "")">
+            Evcil Hayvanlarım
+        </a>
+    }
+    <a asp-controller="AnaSayfa" asp-action="Index"
+       class="list-group-item list-group-item-action @(aktifController == "AnaSayfa" ? "active" : "")">
+        Ana Sayfa
+    </a>
+</div>

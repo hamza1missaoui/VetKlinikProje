@@ -1,0 +1,25 @@
+@model VetKlinik.Models.Varliklar.AsiGecmisi
+@{
+    ViewData["Title"] = "Aşı Kaydı Sil";
+}
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <partial name="_PanelMenu" />
+    </div>
+    <div class="col-md-9">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body p-4">
+                <h1 class="h4 text-danger mb-3">Aşı Kaydını Sil</h1>
+                <p>
+                    <strong>@Model.HastaHayvan?.Isim</strong> için kayıtlı <strong>@Model.AsiIsmi</strong> (@Model.UygulamaTarihi.ToString("dd.MM.yyyy")) kaydını silmek istediğinizden emin misiniz?
+                </p>
+
+                <form asp-action="Sil" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+                    <a asp-action="Liste" asp-route-hastaId="@Model.HastaHayvanId" class="btn btn-outline-secondary">Vazgeç</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+@model VetKlinik.Models.Formlar.AsiFormu
+@{
+    ViewData["Title"] = "Aşı Kaydı Düzenle";
+}
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <partial name="_PanelMenu" />
+    </div>
+    <div class="col-md-9">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-1">Aşı Kaydını Düzenle</h1>
+                <p class="text-muted small mb-3">Hasta: @ViewBag.HastaIsim</p>
+
+                <form asp-action="Duzenle" asp-route-id="@Model.Id" method="post">
+                    <input type="hidden" asp-for="HastaHayvanId" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="AsiIsmi" class="form-label"></label>
+                        <input asp-for="AsiIsmi" class="form-control" />
+                        <span asp-validation-for="AsiIsmi" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="UygulamaTarihi" class="form-label"></label>
+                            <input asp-for="UygulamaTarihi" class="form-control" />
+                            <span asp-validation-for="UygulamaTarihi" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="TekrarTarihi" class="form-label"></label>
+                            <input asp-for="TekrarTarihi" class="form-control" />
+                            <span asp-validation-for="TekrarTarihi" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-vet">Güncelle</button>
+                        <a asp-action="Liste" asp-route-hastaId="@Model.HastaHayvanId" class="btn btn-outline-secondary">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
