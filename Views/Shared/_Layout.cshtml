@@ -19,6 +19,12 @@
                     <li class="nav-item">
                         <a class="nav-link" asp-controller="AnaSayfa" asp-action="Index">Ana Sayfa</a>
                     </li>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Yonetim" asp-action="Index">Yönetim Paneli</a>
+                        </li>
+                    }
                     @if (User.IsInRole("Uye"))
                     {
                         <li class="nav-item">

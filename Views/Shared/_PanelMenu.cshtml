@@ -1,8 +1,24 @@
 @{
     var aktifController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var aktifAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
 }
 
 <div class="list-group shadow-sm">
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-controller="Yonetim" asp-action="Index"
+           class="list-group-item list-group-item-action @(aktifController == "Yonetim" && aktifAction == "Index" ? "active" : "")">
+            Yönetim Özeti
+        </a>
+        <a asp-controller="Yonetim" asp-action="KlinikBilgileri"
+           class="list-group-item list-group-item-action @(aktifController == "Yonetim" && aktifAction == "KlinikBilgileri" ? "active" : "")">
+            Klinik Bilgileri
+        </a>
+        <a asp-controller="IslemTuru" asp-action="Index"
+           class="list-group-item list-group-item-action @(aktifController == "IslemTuru" ? "active" : "")">
+            İşlem Türleri
+        </a>
+    }
     @if (User.IsInRole("Uye"))
     {
         <a asp-controller="Hasta" asp-action="Index"

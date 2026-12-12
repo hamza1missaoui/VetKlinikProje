@@ -1,0 +1,58 @@
+@model VetKlinik.Models.Formlar.KlinikBilgisiFormu
+@{
+    ViewData["Title"] = "Klinik Bilgileri";
+}
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <partial name="_PanelMenu" />
+    </div>
+    <div class="col-md-9">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3">Klinik Bilgileri</h1>
+
+                <form asp-action="KlinikBilgileri" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="KlinikAdi" class="form-label"></label>
+                        <input asp-for="KlinikAdi" class="form-control" />
+                        <span asp-validation-for="KlinikAdi" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Telefon" class="form-label"></label>
+                        <input asp-for="Telefon" class="form-control" />
+                        <span asp-validation-for="Telefon" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Adres" class="form-label"></label>
+                        <textarea asp-for="Adres" class="form-control" rows="2"></textarea>
+                        <span asp-validation-for="Adres" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="MesaiBaslangic" class="form-label"></label>
+                            <input asp-for="MesaiBaslangic" class="form-control" />
+                            <span asp-validation-for="MesaiBaslangic" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="MesaiBitis" class="form-label"></label>
+                            <input asp-for="MesaiBitis" class="form-control" />
+                            <span asp-validation-for="MesaiBitis" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-vet">Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

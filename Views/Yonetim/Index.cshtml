@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+    var toplamGelir = (decimal)(ViewBag.ToplamGelir ?? 0m);
+}
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <partial name="_PanelMenu" />
+    </div>
+    <div class="col-md-9">
+        <h1 class="h4 mb-3">Yönetim Paneli</h1>
+
+        <div class="row g-3">
+            <div class="col-sm-6 col-lg-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Kayıtlı Hasta</div>
+                        <div class="fs-3 fw-semibold text-vet">@ViewBag.HastaSayisi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Veteriner Hekim</div>
+                        <div class="fs-3 fw-semibold text-vet">@ViewBag.HekimSayisi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Bekleyen Randevu</div>
+                        <div class="fs-3 fw-semibold text-warning">@ViewBag.BekleyenRandevu</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small">Toplam Gelir</div>
+                        <div class="fs-4 fw-semibold text-success">@toplamGelir.ToString("N2") TL</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
