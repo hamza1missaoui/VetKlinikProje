@@ -1,0 +1,163 @@
+@model VetKlinik.Models.Formlar.HekimDuzenleFormu
+@using VetKlinik.Models.Varliklar
+@{
+    ViewData["Title"] = "Hekim Düzenle";
+    var islemler = ViewBag.Islemler as List<IslemTuru> ?? new List<IslemTuru>();
+    var takvimler = ViewBag.Takvimler as List<CalismaTakvimi> ?? new List<CalismaTakvimi>();
+
+    string GunAdi(DayOfWeek gun) => gun switch
+    {
+        DayOfWeek.Monday => "Pazartesi",
+        DayOfWeek.Tuesday => "Salı",
+        DayOfWeek.Wednesday => "Çarşamba",
+        DayOfWeek.Thursday => "Perşembe",
+        DayOfWeek.Friday => "Cuma",
+        DayOfWeek.Saturday => "Cumartesi",
+        DayOfWeek.Sunday => "Pazar",
+        _ => gun.ToString()
+    };
+
+    DayOfWeek[] gunSirasi =
+    {
+        DayOfWeek.Monday,
+        DayOfWeek.Tuesday,
+        DayOfWeek.Wednesday,
+        DayOfWeek.Thursday,
+        DayOfWeek.Friday,
+        DayOfWeek.Saturday,
+        DayOfWeek.Sunday
+    };
+}
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <partial name="_PanelMenu" />
+    </div>
+    <div class="col-md-9 d-flex flex-column gap-4">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h1 class="h4 mb-0">Hekim Bilgilerini Düzenle</h1>
+                        <div class="text-muted small">Hesap: @Model.Eposta</div>
+                    </div>
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Listeye Dön</a>
+                </div>
+
+                <form asp-action="Duzenle" asp-route-id="@Model.Id" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Ad" class="form-label"></label>
+                            <input asp-for="Ad" class="form-control" />
+                            <span asp-validation-for="Ad" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Soyad" class="form-label"></label>
+                            <input asp-for="Soyad" class="form-control" />
+                            <span asp-validation-for="Soyad" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="UzmanlikAlani" class="form-label"></label>
+                        <input asp-for="UzmanlikAlani" class="form-control" />
+                        <span asp-validation-for="UzmanlikAlani" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Yapabildiği İşlemler</label>
+                        <div class="border rounded p-3 bg-light-subtle">
+                            @foreach (var islem in islemler)
+                            {
+                                var secili = Model.SeciliIslemIdleri.Contains(islem.Id);
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           name="SeciliIslemIdleri"
+                                           value="@islem.Id"
+                                           id="islem_@islem.Id"
+                                           @(secili ? "checked" : "") />
+                                    <label class="form-check-label" for="islem_@islem.Id">
+                                        @islem.Baslik (@islem.SureDk dk - @islem.Fiyat.ToString("N2") TL)
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-vet">Bilgileri Güncelle</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">Çalışma Takvimi</div>
+            <div class="card-body">
+                @if (!takvimler.Any())
+                {
+                    <p class="text-muted small mb-3">Bu hekim için henüz çalışma saati eklenmemiş.</p>
+                }
+                else
+                {
+                    <div class="table-responsive mb-4">
+                        <table class="table table-sm table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Gün</th>
+                                    <th>Başlangıç</th>
+                                    <th>Bitiş</th>
+                                    <th class="text-end">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var takvim in takvimler)
+                                {
+                                    <tr>
+                                        <td>@GunAdi(takvim.HaftaninGunu)</td>
+                                        <td>@takvim.BaslangicSaati.ToString("HH:mm")</td>
+                                        <td>@takvim.BitisSaati.ToString("HH:mm")</td>
+                                        <td class="text-end">
+                                            <form asp-action="TakvimSil" asp-route-id="@takvim.Id" method="post" class="d-inline">
+                                                <button type="submit" class="btn btn-outline-danger btn-sm">Sil</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+
+                <form asp-action="TakvimEkle" method="post" class="row g-2 align-items-end">
+                    <input type="hidden" name="HekimId" value="@Model.Id" />
+                    <div class="col-md-4">
+                        <label for="HaftaninGunu" class="form-label small">Gün</label>
+                        <select id="HaftaninGunu" name="HaftaninGunu" class="form-select form-select-sm">
+                            @foreach (var gun in gunSirasi)
+                            {
+                                <option value="@((int)gun)">@GunAdi(gun)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="BaslangicSaati" class="form-label small">Başlangıç</label>
+                        <input id="BaslangicSaati" name="BaslangicSaati" type="time" value="09:00" class="form-control form-control-sm" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label for="BitisSaati" class="form-label small">Bitiş</label>
+                        <input id="BitisSaati" name="BitisSaati" type="time" value="17:00" class="form-control form-control-sm" required />
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-vet btn-sm w-100">Ekle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

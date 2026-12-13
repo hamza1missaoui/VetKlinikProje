@@ -18,6 +18,10 @@
            class="list-group-item list-group-item-action @(aktifController == "IslemTuru" ? "active" : "")">
             İşlem Türleri
         </a>
+        <a asp-controller="Hekim" asp-action="Index"
+           class="list-group-item list-group-item-action @(aktifController == "Hekim" ? "active" : "")">
+            Veteriner Hekimler
+        </a>
     }
     @if (User.IsInRole("Uye"))
     {
