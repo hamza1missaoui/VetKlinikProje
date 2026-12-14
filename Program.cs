@@ -2,6 +2,7 @@ using System.Globalization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using VetKlinik.Business;
 using VetKlinik.Models.Varliklar;
 using VetKlinik.Veri;
 
@@ -51,6 +52,7 @@ builder.Services.ConfigureApplicationCookie(secenekler =>
     };
 });
 
+builder.Services.AddScoped<RandevuYoneticisi>();
 builder.Services.AddControllersWithViews();
 
 var trKultur = new CultureInfo("tr-TR");

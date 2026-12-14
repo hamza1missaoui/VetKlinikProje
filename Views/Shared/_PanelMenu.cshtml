@@ -29,6 +29,10 @@
            class="list-group-item list-group-item-action @(aktifController == "Hasta" || aktifController == "Asi" ? "active" : "")">
             Evcil Hayvanlarım
         </a>
+        <a asp-controller="Randevularim" asp-action="Index"
+           class="list-group-item list-group-item-action @(aktifController == "Randevularim" ? "active" : "")">
+            Randevularım
+        </a>
     }
     <a asp-controller="AnaSayfa" asp-action="Index"
        class="list-group-item list-group-item-action @(aktifController == "AnaSayfa" ? "active" : "")">
