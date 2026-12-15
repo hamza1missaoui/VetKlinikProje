@@ -1,0 +1,13 @@
+@model VetKlinik.Models.Varliklar.RandevuOnayDurumu
+@using VetKlinik.Models.Varliklar
+@{
+    var (metin, renk) = Model switch
+    {
+        RandevuOnayDurumu.OnayBekliyor => ("Onay Bekliyor", "bg-warning text-dark"),
+        RandevuOnayDurumu.Onayli => ("Onaylı", "bg-primary"),
+        RandevuOnayDurumu.Reddedildi => ("Reddedildi", "bg-danger"),
+        RandevuOnayDurumu.Tamamlandi => ("Tamamlandı", "bg-success"),
+        _ => (Model.ToString(), "bg-secondary")
+    };
+}
+<span class="badge @renk">@metin</span>

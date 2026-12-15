@@ -23,6 +23,14 @@
             Veteriner Hekimler
         </a>
     }
+    @if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
+    {
+        <a asp-controller="RandevuYonetim" asp-action="Index"
+           class="list-group-item list-group-item-action d-flex justify-content-between align-items-center @(aktifController == "RandevuYonetim" ? "active" : "")">
+            <span>Randevu Yönetimi</span>
+            @await Component.InvokeAsync("GunlukOzet")
+        </a>
+    }
     @if (User.IsInRole("Uye"))
     {
         <a asp-controller="Hasta" asp-action="Index"

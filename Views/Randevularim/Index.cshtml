@@ -2,24 +2,6 @@
 @using VetKlinik.Models.Varliklar
 @{
     ViewData["Title"] = "Randevularım";
-
-    string DurumMetni(RandevuOnayDurumu d) => d switch
-    {
-        RandevuOnayDurumu.OnayBekliyor => "Onay Bekliyor",
-        RandevuOnayDurumu.Onayli => "Onaylı",
-        RandevuOnayDurumu.Reddedildi => "Reddedildi",
-        RandevuOnayDurumu.Tamamlandi => "Tamamlandı",
-        _ => d.ToString()
-    };
-
-    string DurumRengi(RandevuOnayDurumu d) => d switch
-    {
-        RandevuOnayDurumu.OnayBekliyor => "bg-warning text-dark",
-        RandevuOnayDurumu.Onayli => "bg-primary",
-        RandevuOnayDurumu.Reddedildi => "bg-danger",
-        RandevuOnayDurumu.Tamamlandi => "bg-success",
-        _ => "bg-secondary"
-    };
 }
 
 <div class="row g-4">
@@ -74,7 +56,7 @@
                                     </td>
                                     <td class="text-nowrap">@r.ToplamUcret.ToString("N2") TL</td>
                                     <td>
-                                        <span class="badge @DurumRengi(r.Durum)">@DurumMetni(r.Durum)</span>
+                                        <partial name="_RandevuDurumEtiketi" model="r.Durum" />
                                     </td>
                                     <td class="text-end text-nowrap">
                                         @if (r.Durum == RandevuOnayDurumu.OnayBekliyor)

@@ -1,0 +1,48 @@
+@model VetKlinik.Models.Formlar.HekimNotuFormu
+@using VetKlinik.Models.Varliklar
+@{
+    ViewData["Title"] = "Hekim Notu Yaz";
+    var randevu = ViewBag.Randevu as RandevuKaydi;
+}
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <partial name="_PanelMenu" />
+    </div>
+    <div class="col-md-9">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-2">Muayene / Hekim Notu</h1>
+
+                @if (randevu != null)
+                {
+                    <p class="text-muted small mb-3">
+                        Hasta: <strong>@randevu.HastaHayvan?.Isim</strong> |
+                        İşlem: <strong>@randevu.IslemTuru?.Baslik</strong> |
+                        Tarih: <strong>@randevu.Tarih.ToString("dd.MM.yyyy") @randevu.BaslangicSaati.ToString("HH:mm")</strong>
+                    </p>
+                }
+
+                <form asp-action="NotYaz" method="post">
+                    <input type="hidden" asp-for="RandevuId" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="HekimNotu" class="form-label"></label>
+                        <textarea asp-for="HekimNotu" class="form-control" rows="5" placeholder="Muayene bulguları, önerilen bakım veya kontrol bilgisi..."></textarea>
+                        <span asp-validation-for="HekimNotu" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-vet">Notu Kaydet</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

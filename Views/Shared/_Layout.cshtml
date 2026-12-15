@@ -25,6 +25,12 @@
                             <a class="nav-link" asp-controller="Yonetim" asp-action="Index">Yönetim Paneli</a>
                         </li>
                     }
+                    @if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="RandevuYonetim" asp-action="Index">Randevu Yönetimi</a>
+                        </li>
+                    }
                     @if (User.IsInRole("Uye"))
                     {
                         <li class="nav-item">
