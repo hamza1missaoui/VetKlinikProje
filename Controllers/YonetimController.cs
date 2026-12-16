@@ -89,4 +89,11 @@ public class YonetimController : Controller
         TempData["BildirimTipi"] = "success";
         return RedirectToAction(nameof(KlinikBilgileri));
     }
+
+    // Gereksinim 6: jQuery ile /api/istatistik/gelir ucundan beslenen gelir raporu sayfasi
+    [HttpGet]
+    public IActionResult GelirRaporu()
+    {
+        return View();
+    }
 }

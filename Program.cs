@@ -53,6 +53,8 @@ builder.Services.ConfigureApplicationCookie(secenekler =>
 });
 
 builder.Services.AddScoped<RandevuYoneticisi>();
+builder.Services.AddScoped<HastaTakipYoneticisi>();
+builder.Services.AddScoped<IstatistikYoneticisi>();
 builder.Services.AddControllersWithViews();
 
 var trKultur = new CultureInfo("tr-TR");
@@ -84,6 +86,7 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.MapControllers();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=AnaSayfa}/{action=Index}/{id?}");

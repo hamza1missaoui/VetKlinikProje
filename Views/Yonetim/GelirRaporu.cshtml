@@ -1,0 +1,108 @@
+@{
+    ViewData["Title"] = "Gelir Raporu";
+    var ayBasi = new DateOnly(DateTime.Today.Year, DateTime.Today.Month, 1).ToString("yyyy-MM-dd");
+    var bugun = DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd");
+}
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <partial name="_PanelMenu" />
+    </div>
+    <div class="col-md-9">
+        <h1 class="h4 mb-3">Gelir Raporu</h1>
+
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-4">
+                        <label for="baslangicTarihi" class="form-label small">Başlangıç Tarihi</label>
+                        <input id="baslangicTarihi" type="date" class="form-control form-control-sm" value="@ayBasi" />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="bitisTarihi" class="form-label small">Bitiş Tarihi</label>
+                        <input id="bitisTarihi" type="date" class="form-control form-control-sm" value="@bugun" />
+                    </div>
+                    <div class="col-md-4">
+                        <button id="raporGetirBtn" type="button" class="btn btn-vet btn-sm w-100">Raporu Getir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>İşlem Türü</th>
+                            <th class="text-center">Randevu Sayısı</th>
+                            <th class="text-end">Toplam Gelir</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gelirTabloGovde">
+                        <tr>
+                            <td colspan="3" class="text-muted">Yükleniyor...</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="table-light fw-semibold">
+                            <td>Genel Toplam</td>
+                            <td id="genelAdet" class="text-center">0</td>
+                            <td id="genelToplam" class="text-end">0,00 TL</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function gelirRaporunuYukle() {
+            var baslangic = $("#baslangicTarihi").val();
+            var bitis = $("#bitisTarihi").val();
+            var govde = $("#gelirTabloGovde");
+            govde.html('<tr><td colspan="3" class="text-muted">Yükleniyor...</td></tr>');
+
+            $.getJSON("/api/istatistik/gelir", { baslangic: baslangic, bitis: bitis })
+                .done(function (veri) {
+                    govde.empty();
+                    if (!veri || veri.length === 0) {
+                        govde.html('<tr><td colspan="3" class="text-muted">Seçilen tarih aralığında onaylı veya tamamlanan randevu bulunamadı.</td></tr>');
+                        $("#genelAdet").text("0");
+                        $("#genelToplam").text("0,00 TL");
+                        return;
+                    }
+
+                    var toplamAdet = 0;
+                    var toplamTutar = 0;
+                    $.each(veri, function (_, satir) {
+                        toplamAdet += satir.randevuSayisi;
+                        toplamTutar += satir.toplamGelir;
+
+                        var tr = $("<tr>");
+                        tr.append($("<td>").text(satir.islemBaslik));
+                        tr.append($("<td>").addClass("text-center").text(satir.randevuSayisi));
+                        tr.append($("<td>").addClass("text-end").text(
+                            satir.toplamGelir.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL"
+                        ));
+                        govde.append(tr);
+                    });
+
+                    $("#genelAdet").text(toplamAdet);
+                    $("#genelToplam").text(
+                        toplamTutar.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL"
+                    );
+                })
+                .fail(function () {
+                    govde.html('<tr><td colspan="3" class="text-danger">Gelir raporu alınırken hata oluştu.</td></tr>');
+                });
+        }
+
+        $(function () {
+            $("#raporGetirBtn").on("click", gelirRaporunuYukle);
+            gelirRaporunuYukle();
+        });
+    </script>
+}

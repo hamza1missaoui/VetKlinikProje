@@ -23,27 +23,35 @@
                         <span asp-validation-for="HastaHayvanId" class="text-danger small"></span>
                     </div>
 
-                    <div class="mb-3">
-                        <label asp-for="IslemTuruId" class="form-label"></label>
-                        <select asp-for="IslemTuruId" asp-items="ViewBag.Islemler" class="form-select">
-                            <option value="">-- İşlem Türü Seçiniz --</option>
-                        </select>
-                        <span asp-validation-for="IslemTuruId" class="text-danger small"></span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label asp-for="HekimId" class="form-label"></label>
-                        <select asp-for="HekimId" asp-items="ViewBag.Hekimler" class="form-select">
-                            <option value="">-- Veteriner Hekim Seçiniz --</option>
-                        </select>
-                        <span asp-validation-for="HekimId" class="text-danger small"></span>
-                    </div>
-
                     <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="IslemTuruId" class="form-label"></label>
+                            <select asp-for="IslemTuruId" asp-items="ViewBag.Islemler" class="form-select">
+                                <option value="">-- İşlem Türü Seçiniz --</option>
+                            </select>
+                            <span asp-validation-for="IslemTuruId" class="text-danger small"></span>
+                        </div>
                         <div class="col-md-6 mb-3">
                             <label asp-for="Tarih" class="form-label"></label>
                             <input asp-for="Tarih" class="form-control" />
                             <span asp-validation-for="Tarih" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <button id="musaitlikGetirBtn" type="button" class="btn btn-outline-secondary btn-sm">
+                            Müsait Saatleri Getir
+                        </button>
+                        <div id="musaitlikSonuc" class="mt-2"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="HekimId" class="form-label"></label>
+                            <select asp-for="HekimId" asp-items="ViewBag.Hekimler" class="form-select">
+                                <option value="">-- Veteriner Hekim Seçiniz --</option>
+                            </select>
+                            <span asp-validation-for="HekimId" class="text-danger small"></span>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label asp-for="BaslangicSaati" class="form-label"></label>
@@ -64,4 +72,52 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(function () {
+            $("#musaitlikGetirBtn").on("click", function () {
+                var islemId = $("#IslemTuruId").val();
+                var tarih = $("#Tarih").val();
+                var alan = $("#musaitlikSonuc");
+
+                if (!islemId || !tarih) {
+                    alan.html('<div class="alert alert-warning py-2 small mb-0">Önce işlem türü ve tarih seçiniz.</div>');
+                    return;
+                }
+
+                alan.html('<div class="text-muted small">Müsait saatler sorgulanıyor...</div>');
+
+                $.getJSON("/api/hekimler/musaitlik", { islemId: islemId, tarih: tarih })
+                    .done(function (veri) {
+                        alan.empty();
+                        if (!veri || veri.length === 0) {
+                            alan.html('<div class="alert alert-info py-2 small mb-0">Seçilen işlem ve tarih için müsait saat bulunamadı.</div>');
+                            return;
+                        }
+
+                        $.each(veri, function (_, hekim) {
+                            var kart = $('<div class="border rounded p-2 mb-2 bg-light-subtle">');
+                            kart.append($('<div class="fw-semibold small mb-1">').text(hekim.hekimTamAd + " - " + hekim.uzmanlikAlani));
+
+                            var butonlar = $('<div class="d-flex flex-wrap gap-1">');
+                            $.each(hekim.uygunSaatler, function (_, saat) {
+                                var btn = $('<button type="button" class="btn btn-outline-success btn-sm py-0 px-2">')
+                                    .text(saat)
+                                    .on("click", function () {
+                                        $("#HekimId").val(hekim.hekimId);
+                                        $("#BaslangicSaati").val(saat);
+                                    });
+                                butonlar.append(btn);
+                            });
+
+                            kart.append(butonlar);
+                            alan.append(kart);
+                        });
+                    })
+                    .fail(function (xhr) {
+                        var mesaj = (xhr.responseJSON && xhr.responseJSON.mesaj) ? xhr.responseJSON.mesaj : "Müsait saatler alınamadı.";
+                        alan.html($('<div class="alert alert-danger py-2 small mb-0">').text(mesaj));
+                    });
+            });
+        });
+    </script>
 }

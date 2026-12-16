@@ -22,6 +22,10 @@
            class="list-group-item list-group-item-action @(aktifController == "Hekim" ? "active" : "")">
             Veteriner Hekimler
         </a>
+        <a asp-controller="Yonetim" asp-action="GelirRaporu"
+           class="list-group-item list-group-item-action @(aktifController == "Yonetim" && aktifAction == "GelirRaporu" ? "active" : "")">
+            Gelir Raporu
+        </a>
     }
     @if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
     {
