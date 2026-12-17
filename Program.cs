@@ -1,8 +1,10 @@
 using System.Globalization;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using VetKlinik.Business;
+using VetKlinik.McpServer;
 using VetKlinik.Models.Varliklar;
 using VetKlinik.Veri;
 
@@ -52,10 +54,28 @@ builder.Services.ConfigureApplicationCookie(secenekler =>
     };
 });
 
+// Gereksinim 7: X-Mcp-Key kimlik dogrulama semasi ve MCP sunucusu kaydi
+builder.Services.AddAuthentication()
+    .AddScheme<AuthenticationSchemeOptions, McpAnahtarHandler>("McpAnahtar", null);
+
+builder.Services.AddAuthorization(secenekler =>
+{
+    secenekler.AddPolicy("McpPolitikasi", politika =>
+    {
+        politika.AddAuthenticationSchemes("McpAnahtar");
+        politika.RequireAuthenticatedUser();
+    });
+});
+
 builder.Services.AddScoped<RandevuYoneticisi>();
 builder.Services.AddScoped<HastaTakipYoneticisi>();
 builder.Services.AddScoped<IstatistikYoneticisi>();
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .AddAuthorizationFilters()
+    .WithTools<VetKlinikAraclari>();
 
 var trKultur = new CultureInfo("tr-TR");
 builder.Services.Configure<RequestLocalizationOptions>(secenekler =>
@@ -87,6 +107,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapMcp("/mcp").RequireAuthorization("McpPolitikasi");
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=AnaSayfa}/{action=Index}/{id?}");

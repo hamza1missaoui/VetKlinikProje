@@ -13,6 +13,20 @@ public class HastaTakipYoneticisi
         _db = db;
     }
 
+    public async Task<int?> HayvanIdBul(string sahipId, string hayvanIsmi)
+    {
+        if (string.IsNullOrWhiteSpace(hayvanIsmi))
+        {
+            return null;
+        }
+
+        var aranan = hayvanIsmi.Trim().ToLower();
+        return await _db.HastaHayvanlar
+            .Where(h => h.SahipId == sahipId && h.Isim.ToLower() == aranan)
+            .Select(h => (int?)h.Id)
+            .FirstOrDefaultAsync();
+    }
+
     // Gereksinim 6: Yalnizca oturum acan uyenin hayvanlari icin gecmis ve yaklasan asi takvimi
     public async Task<List<HastaAsiTakvimiDto>> AsiTakvimiGetir(
         string sahipId,

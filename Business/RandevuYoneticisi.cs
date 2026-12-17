@@ -116,6 +116,40 @@ public class RandevuYoneticisi
         return sonuc;
     }
 
+    public async Task<List<RandevuOzetDto>> KullaniciRandevulariniGetir(string sahipId, string? durum = null)
+    {
+        var sorgu = _db.RandevuKayitlari
+            .Include(r => r.HastaHayvan)
+            .Include(r => r.Hekim)
+            .Include(r => r.IslemTuru)
+            .Where(r => r.HastaHayvan != null && r.HastaHayvan.SahipId == sahipId);
+
+        if (!string.IsNullOrWhiteSpace(durum) &&
+            Enum.TryParse<RandevuOnayDurumu>(durum.Trim(), ignoreCase: true, out var seciliDurum))
+        {
+            sorgu = sorgu.Where(r => r.Durum == seciliDurum);
+        }
+
+        var kayitlar = await sorgu
+            .OrderByDescending(r => r.Tarih)
+            .ThenByDescending(r => r.BaslangicSaati)
+            .ToListAsync();
+
+        return kayitlar.Select(r => new RandevuOzetDto
+        {
+            Id = r.Id,
+            Tarih = r.Tarih.ToString("yyyy-MM-dd"),
+            BaslangicSaati = r.BaslangicSaati.ToString("HH:mm"),
+            BitisSaati = r.BitisSaati.ToString("HH:mm"),
+            HastaIsim = r.HastaHayvan?.Isim ?? "",
+            HekimTamAd = r.Hekim != null ? $"Dr. {r.Hekim.Ad} {r.Hekim.Soyad}" : "",
+            IslemBaslik = r.IslemTuru?.Baslik ?? "",
+            ToplamUcret = r.ToplamUcret,
+            Durum = r.Durum.ToString(),
+            HekimNotu = r.HekimNotu
+        }).ToList();
+    }
+
     // Gereksinim 4: Hizmet suresi dahil cakisma kontrolu ile yeni randevu olusturma
     public async Task<KayitSonucu> RandevuOlustur(
         string sahipId,

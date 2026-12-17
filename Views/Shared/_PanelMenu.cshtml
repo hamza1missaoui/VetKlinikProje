@@ -46,6 +46,13 @@
             Randevularım
         </a>
     }
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-controller="Hesabim" asp-action="Index"
+           class="list-group-item list-group-item-action @(aktifController == "Hesabim" ? "active" : "")">
+            Hesabım (MCP)
+        </a>
+    }
     <a asp-controller="AnaSayfa" asp-action="Index"
        class="list-group-item list-group-item-action @(aktifController == "AnaSayfa" ? "active" : "")">
         Ana Sayfa

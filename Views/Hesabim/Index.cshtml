@@ -1,0 +1,53 @@
+@model VetKlinik.Models.Varliklar.UyeKullanici
+@{
+    ViewData["Title"] = "Hesabım & MCP Anahtarı";
+}
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <partial name="_PanelMenu" />
+    </div>
+    <div class="col-md-9">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3">Hesap Bilgilerim</h1>
+                <dl class="row mb-0">
+                    <dt class="col-sm-3 text-muted">Ad Soyad</dt>
+                    <dd class="col-sm-9">@Model.TamAd</dd>
+                    <dt class="col-sm-3 text-muted">E-posta</dt>
+                    <dd class="col-sm-9 mb-0">@Model.Email</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h5 mb-2">MCP Erişim Anahtarı</h2>
+                <p class="text-muted small">
+                    MCP istemcisi (örneğin MCP Inspector) üzerinden <code>/mcp</code> uç noktasına bağlanırken bu anahtarı
+                    <code>X-Mcp-Key</code> başlığı ile göndermelisiniz.
+                </p>
+
+                @if (string.IsNullOrWhiteSpace(Model.McpAnahtari))
+                {
+                    <div class="alert alert-secondary py-2 small">
+                        Henüz MCP anahtarınız oluşturulmamış.
+                    </div>
+                }
+                else
+                {
+                    <div class="mb-3">
+                        <label for="mcpAnahtarAlani" class="form-label small fw-medium">Mevcut Anahtarınız</label>
+                        <input id="mcpAnahtarAlani" type="text" class="form-control font-monospace" value="@Model.McpAnahtari" readonly />
+                    </div>
+                }
+
+                <form asp-action="AnahtarYenile" method="post">
+                    <button type="submit" class="btn btn-vet btn-sm">
+                        @(string.IsNullOrWhiteSpace(Model.McpAnahtari) ? "MCP Anahtarı Oluştur" : "MCP Anahtarını Yenile")
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
