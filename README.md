@@ -1,9 +1,9 @@
 # VetKlinik - Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
-- **Öğrenci Numarası:** [OGRENCINUMARASI]
-- **Ad Soyad:** [AD SOYAD]
-- **Ders / Grup:** Web Programlama - [GRUP]
-- **GitHub Deposu:** [GITHUB URL]
+- **Öğrenci Numarası: G231210579
+- **Ad Soyad: HAMZA MISSAOUI
+- **Ders / Grup: Web Programlama - 2. Öğretim A
+- **GitHub Deposu:https://github.com/hamza1missaoui/VetKlinikProje
 
 ## 1. Proje Tanıtımı
 
@@ -106,15 +106,32 @@ erDiagram
 
 ## 3. Ekran Görüntüleri
 
-- **Ana Sayfa (Klinik Durumu, Hizmetler ve Hekimler):** `![Ana Sayfa](screenshots/01-ana-sayfa.png)`
-- **Üye Ol / Giriş Yap:** `![Kayit ve Giris](screenshots/02-oturum.png)`
-- **Admin Paneli (KPI Kartları):** `![Admin Paneli](screenshots/03-admin-panel.png)`
-- **İşlem Türleri Yönetimi (CRUD):** `![Islem Turleri](screenshots/04-islem-turleri.png)`
-- **Hekim ve Çalışma Takvimi Yönetimi:** `![Hekim ve Takvim](screenshots/05-hekim-takvim.png)`
-- **Evcil Hayvan ve Aşı Listesi:** `![Hasta ve Asi](screenshots/06-hasta-asi.png)`
-- **Randevu Alma, Müsait Saatler ve Çakışma Uyarısı:** `![Randevu ve Cakisma](screenshots/07-randevu-cakisma.png)`
-- **Randevu Onaylama ve Hekim Notu:** `![Onay ve Hekim Notu](screenshots/08-onay-hekim-notu.png)`
-- **Gelir Raporu (jQuery + REST API):** `![Gelir Raporu](screenshots/09-gelir-raporu.png)`
+### Ana Sayfa (Klinik Durumu, Hizmetler ve Hekimler)
+![Ana Sayfa](screenshots/01-ana-sayfa.png)
+
+### Üye Ol / Giriş Yap
+![Kayit ve Giris](screenshots/02-oturum.png)
+
+### Admin Paneli (KPI Kartları)
+![Admin Paneli](screenshots/03-admin-panel.png)
+
+### İşlem Türleri Yönetimi (CRUD)
+![Islem Turleri](screenshots/04-islem-turleri.png)
+
+### Hekim ve Çalışma Takvimi Yönetimi
+![Hekim ve Takvim](screenshots/05-hekim-takvim.png)
+
+### Evcil Hayvan ve Aşı Listesi
+![Hasta ve Asi](screenshots/06-hasta-asi.png)
+
+### Randevu Alma, Müsait Saatler ve Çakışma Uyarısı
+![Randevu ve Cakisma](screenshots/07-randevu-cakisma.png)
+
+### Randevu Onaylama ve Hekim Notu
+![Onay ve Hekim Notu](screenshots/08-onay-hekim-notu.png)
+
+### Gelir Raporu (jQuery + REST API)
+![Gelir Raporu](screenshots/09-gelir-raporu.png)
 
 ## 4. REST API
 
@@ -169,7 +186,8 @@ Uygulama `ModelContextProtocol.AspNetCore` paketi ile `/mcp` uç noktasında Str
    ```
 4. Transport olarak **Streamable HTTP**, URL olarak `http://localhost:5150/mcp` girin; Custom Headers alanına `X-Mcp-Key` başlığını kopyaladığınız anahtarla ekleyip bağlanın ve araçları test edin.
 
-- **MCP Inspector Ekran Görüntüsü:** `![MCP Inspector](screenshots/10-mcp-inspector.png)`
+### MCP Erişim Anahtarı / Inspector Ekran Görüntüsü
+![MCP Inspector](screenshots/10-mcp-inspector.png)
 
 ## 6. Gereksinim Eşleştirme Tablosu
 
@@ -207,7 +225,7 @@ Tarayıcıda `http://localhost:5150` adresini açın. Uygulama ilk çalıştırm
 
 | Rol | E-posta | Şifre |
 | --- | --- | --- |
-| **Admin** | `OGRENCINUMARASI@sakarya.edu.tr` | `sau` |
+| **Admin** | `g231210579@sakarya.edu.tr` | `sau` |
 | **Veteriner 1** | `hekim1@vetklinik.local` | `sau` |
 | **Veteriner 2** | `hekim2@vetklinik.local` | `sau` |
 | **Üye** | `uye@vetklinik.local` | `sau` |

@@ -6,7 +6,7 @@ namespace VetKlinik.Veri;
 
 public static class VeriTohumlayici
 {
-    private const string AdminEmail = "OGRENCINUMARASI@sakarya.edu.tr";
+    private const string AdminEmail = "g231210579@sakarya.edu.tr";
 
     // Gereksinim 2: Rol, admin, veteriner, uye, klinik ve ornek kayitlarin baslangic tohumlamasi
     public static async Task BaslangicVerileriniEkleAsync(IServiceProvider hizmetler)
